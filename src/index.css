@@ -1,0 +1,270 @@
+/* ================================
+   🟩 MATRIX UI THEME — GLOBAL STYLES
+   ================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === GLOBAL BODY / ROOT SETUP === */
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #0d0208 !important;
+  color: #00ff41;
+  font-family: 'Share Tech Mono', monospace;
+  overflow-x: hidden;
+}
+
+/* === MATRIX BACKGROUND GRADIENT === */
+.matrix-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at center, #001900 0%, #000 80%);
+  overflow: hidden;
+}
+
+/* === CURSOR BLINK ANIMATION === */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ================================
+   🧭 HEADER / FOOTER / MODAL BASES
+   ================================ */
+
+header,
+footer,
+.navbar,
+.modal-header,
+.modal-body,
+.modal-footer {
+  background: rgba(0, 25, 0, 0.9) !important; /* translucent deep green */
+  border-top: 1px solid #00ff41;
+  border-bottom: 1px solid #00ff41;
+  box-shadow: 0 0 12px #00ff41, inset 0 0 4px #00ff41;
+  backdrop-filter: blur(4px);
+}
+
+/* ================================
+   💬 TEXT + LINK GLOW
+   ================================ */
+
+.navbar,
+.navbar-nav .nav-link,
+.navbar-brand,
+.navbar-text,
+.modal-title,
+#userName {
+  color: #00ff41 !important;
+  text-shadow: 0 0 4px #00ff41, 0 0 8px #00ff41;
+  transition: color 0.2s ease-in-out, text-shadow 0.2s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-brand:hover,
+#userName:hover,
+.modal-title:hover {
+  color: #00ff90 !important;
+  text-shadow: 0 0 6px #00ff90, 0 0 12px #00ff90;
+}
+
+/* ================================
+   ⌨️ HOVER CURSOR EFFECT
+   ================================ */
+
+a:hover::after,
+p:hover::after,
+h1:hover::after,
+h2:hover::after,
+.nav-link:hover::after,
+.modal-title:hover::after {
+  content: "_";
+  animation: blink 1s infinite step-end;
+  margin-left: 2px;
+  color: #00ff41;
+}
+
+/* ================================
+   🧾 MATRIX FORM STYLING
+   ================================ */
+
+.matrix-form .form-control,
+.matrix-form .form-select {
+  background-color: #000 !important;
+  color: #00ff41 !important;
+  border: 1px solid #004d1a !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  box-shadow: inset 0 0 4px #00ff41;
+  transition: all 0.2s ease-in-out;
+}
+
+.matrix-form .form-control:focus,
+.matrix-form .form-select:focus {
+  background-color: #000 !important;
+  color: #00ff90 !important;
+  border-color: #00ff90 !important;
+  box-shadow: 0 0 10px #00ff90, inset 0 0 6px #00ff90 !important;
+}
+
+.matrix-form .form-floating > label {
+  color: #00ff41 !important;
+  text-shadow: 0 0 4px #00ff41;
+  transition: all 0.2s ease-in-out;
+}
+
+.matrix-form .form-floating > .form-control:focus ~ label,
+.matrix-form .form-floating > .form-select:focus ~ label {
+  color: #00ff90 !important;
+  text-shadow: 0 0 6px #00ff90;
+}
+
+/* Blinking cursor next to label */
+.matrix-form .form-floating > label::after {
+  content: "_";
+  animation: blink 1s infinite step-end;
+  color: #00ff41;
+  margin-left: 3px;
+}
+
+.matrix-form .form-select option {
+  background-color: #000;
+  color: #00ff41;
+}
+
+.matrix-form .form-control::placeholder {
+  color: #006600 !important;
+}
+
+.matrix-form {
+  border: 1px solid #00ff41;
+  padding: 0.5rem;
+  border-radius: 4px;
+  box-shadow: inset 0 0 10px #00ff41;
+}
+
+/* ================================
+   ✨ SMALL EFFECT UTILITIES
+   ================================ */
+
+.shadow-crt {
+  box-shadow: 0 0 12px #00ff41, inset 0 0 6px #003300;
+}
+
+.animate-flicker {
+  animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.4;
+  }
+}
+
+
+/* ===============================
+   💾 MATRIX TASKLIST (Bootstrap Version)
+   =============================== */
+
+.matrix-tasklist-container {
+  box-shadow: 0 0 12px #00ff41, inset 0 0 8px #003300;
+  position: relative;
+  border-radius: 4px;
+}
+
+.matrix-task-item {
+  border-radius: 2px !important;
+  transition: all 0.25s ease-in-out;
+  box-shadow: inset 0 0 4px #00ff41;
+}
+
+.matrix-task-item:hover {
+  border-color: #00ff90 !important;
+  background-color: rgba(0, 50, 0, 0.7) !important;
+  box-shadow: 0 0 8px #00ff41, inset 0 0 6px #003300 !important;
+}
+
+.matrix-task-item a:hover::after {
+  content: "_";
+  animation: blink 1s infinite step-end;
+  color: #00ff41;
+  margin-left: 3px;
+}
+
+.matrix-del-btn {
+  font-family: 'Share Tech Mono', monospace !important;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background-color: transparent !important;
+  color: #ff4444 !important;
+}
+
+.matrix-del-btn:hover {
+  background-color: #ff4444 !important;
+  color: #000 !important;
+  box-shadow: 0 0 10px #ff4444;
+}
+
+.matrix-done-btn {
+  font-family: 'Share Tech Mono', monospace !important;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background-color: transparent !important;
+  color: #44ff44 !important;
+}
+
+.matrix-done-btn:hover {
+  background-color: #44ff44 !important;
+  color: #000 !important;
+  box-shadow: 0 0 10px #44ff44;
+}
+
+/* ===============================
+   💾 MATRIX TERMINAL (Task View)
+   =============================== */
+
+.matrix-terminal {
+  position: relative;
+  background: rgba(0, 25, 0, 0.9);
+  border-radius: 4px;
+  color: #00ff41;
+  box-shadow: 0 0 12px #00ff41, inset 0 0 8px #003300;
+  overflow: hidden;
+}
+
+/* CRT scanlines overlay handled inline (for flexibility) */
+
+/* Slow pulse for pending */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* CRT shadow and glow */
+.matrix-terminal pre {
+  text-shadow: 0 0 4px #00ff41;
+}
+
+/* Add blinking underscore hover for links */
+.matrix-terminal a:hover::after {
+  content: "_";
+  animation: blink 1s infinite step-end;
+  color: #00ff41;
+  margin-left: 2px;
+}
